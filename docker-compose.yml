@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    container_name: libraryapi
+    ports:
+      - "7002:8000"
+    environment:
+      DATABASE_URL: sqlite:///./data/libraryapidb.sqlite
+      SECRET_KEY: change-me-in-production
+    volumes:
+      - libraryapi-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  libraryapi-data:
